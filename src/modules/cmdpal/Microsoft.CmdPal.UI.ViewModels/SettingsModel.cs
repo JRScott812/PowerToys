@@ -98,6 +98,8 @@ public record SettingsModel
         init => _trayPalette = value;
     }
 
+    public bool ShowThemeAdaptiveTrayIcon { get; init; }
+
     public bool IgnoreShortcutWhenFullscreen { get; init; } = true;
 
     public bool IgnoreShortcutWhenBusy { get; init; }
