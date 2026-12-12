@@ -147,6 +147,32 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        public bool AllowDisplayOffWhileLocked
+        {
+            get => ModuleSettings.Properties.AllowDisplayOffWhileLocked;
+            set
+            {
+                if (ModuleSettings.Properties.AllowDisplayOffWhileLocked != value)
+                {
+                    ModuleSettings.Properties.AllowDisplayOffWhileLocked = value;
+                    NotifyPropertyChanged();
+                }
+            }
+        }
+
+        public bool ShowThemeAdaptiveTrayIcon
+        {
+            get => ModuleSettings.Properties.ShowThemeAdaptiveTrayIcon;
+            set
+            {
+                if (ModuleSettings.Properties.ShowThemeAdaptiveTrayIcon != value)
+                {
+                    ModuleSettings.Properties.ShowThemeAdaptiveTrayIcon = value;
+                    NotifyPropertyChanged();
+                }
+            }
+        }
+
         public uint IntervalHours
         {
             get => ModuleSettings.Properties.IntervalHours;
@@ -216,9 +242,11 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
         {
             OnPropertyChanged(nameof(Mode));
             OnPropertyChanged(nameof(KeepDisplayOn));
+            OnPropertyChanged(nameof(AllowDisplayOffWhileLocked));
             OnPropertyChanged(nameof(IntervalHours));
             OnPropertyChanged(nameof(IntervalMinutes));
             OnPropertyChanged(nameof(ExpirationDateTime));
+            OnPropertyChanged(nameof(ShowThemeAdaptiveTrayIcon));
         }
 
         private bool _enabledStateIsGPOConfigured;
